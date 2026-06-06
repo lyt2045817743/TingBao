@@ -11,6 +11,7 @@ struct HomeTabView: View {
     @State private var showAddItem = false
     @State private var showShoppingList = false
     @State private var showRoomList = false
+    @State private var showVoiceInput = false
     
     var body: some View {
         NavigationStack {
@@ -57,6 +58,23 @@ struct HomeTabView: View {
             }
             .sheet(isPresented: $showRoomList) {
                 RoomListView()
+            }
+            .sheet(isPresented: $showVoiceInput) {
+                VoiceInputSheet()
+            }
+            .overlay(alignment: .bottomTrailing) {
+                Button {
+                    showVoiceInput = true
+                } label: {
+                    Image(systemName: "mic.fill")
+                        .font(.title2)
+                        .foregroundStyle(.white)
+                        .frame(width: 56, height: 56)
+                        .background(Color.tbPrimary)
+                        .clipShape(Circle())
+                        .shadow(color: .black.opacity(0.2), radius: 8, x: 0, y: 4)
+                }
+                .padding(TBSpacing.lg)
             }
         }
     }
