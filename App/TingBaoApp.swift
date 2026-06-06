@@ -14,7 +14,11 @@ struct TingBaoApp: App {
             Room.self,
             Item.self,
             Tag.self,
-            ShoppingItem.self
+            ShoppingItem.self,
+            Trip.self,
+            City.self,
+            Place.self,
+            Experience.self
         ])
         let config = ModelConfiguration("TingBao", schema: schema)
         do {
